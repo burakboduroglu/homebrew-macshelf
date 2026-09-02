@@ -17,18 +17,21 @@ cask "macshelf" do
   app "MacShelf.app"
 
   caveats <<~EOS
-    MacShelf is ad-hoc signed rather than notarized, so Gatekeeper refuses to
-    launch it after a quarantined install and reports that Apple could not
-    verify it. Clear the quarantine flag once:
+    MacShelf is ad-hoc signed, not notarized, so Gatekeeper quarantines it and
+    then refuses to start it: "Apple could not verify MacShelf is free of
+    malware". It quits silently, without a crash log.
+
+    If you installed without --no-quarantine, clear the flag once:
 
       xattr -dr com.apple.quarantine /Applications/MacShelf.app
 
-    Or skip it at install time:
+    Next time, skip it at install:
 
       brew install --cask --no-quarantine macshelf
 
-    Notarization needs an Apple Developer Program membership; until then this
-    step is unavoidable. See https://github.com/burakboduroglu/macshelf#install
+    Notarizing needs a paid Apple Developer Program membership this project
+    does not have. If you would rather not trust an unsigned binary, build it
+    from source: https://github.com/burakboduroglu/macshelf#build
   EOS
 
   zap trash: [

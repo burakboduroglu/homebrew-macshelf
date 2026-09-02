@@ -23,10 +23,16 @@ cask "macshelf" do
 
       xattr -dr com.apple.quarantine /Applications/MacShelf.app
 
-    Homebrew removed --no-quarantine and shipped no replacement, so this step
-    cannot be folded into the install. Notarizing needs a paid Apple Developer
-    Program membership this project does not have. If you would rather not
-    trust an unsigned binary, build it from source instead:
+    macOS 26 tightened Gatekeeper and that is no longer enough on every
+    machine. If it still will not open, quit it and re-sign it locally:
+
+      xattr -cr /Applications/MacShelf.app
+      codesign --force --deep --sign - /Applications/MacShelf.app
+
+    Homebrew removed --no-quarantine and shipped no replacement, so none of
+    this can be folded into the install. Notarizing needs a paid Apple
+    Developer Program membership this project does not have. If you would
+    rather not trust an unsigned binary, build it from source instead:
     https://github.com/burakboduroglu/macshelf#build
   EOS
 

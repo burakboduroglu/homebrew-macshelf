@@ -1,4 +1,19 @@
-# Homebrew Tap for MacShelf
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/burakboduroglu/macshelf/main/assets/macshelf-logo.svg" alt="MacShelf logo" width="130">
+
+# homebrew-macshelf
+
+**Homebrew cask tap for MacShelf, the keyboard-first clipboard shelf for the menu bar.**
+
+[**Install →**](#install)
+
+[![License](https://img.shields.io/badge/license-MIT-000?style=flat-square)](https://github.com/burakboduroglu/macshelf/blob/main/LICENSE)
+![Homebrew](https://img.shields.io/badge/Homebrew-tap-000?style=flat-square&logo=homebrew)
+
+</div>
+
+---
 
 This repository contains the Homebrew Cask for [MacShelf](https://github.com/burakboduroglu/macshelf), a native macOS clipboard shelf for text and images.
 
@@ -40,3 +55,7 @@ To check a downloaded DMG by hand:
 ```bash
 shasum -a 256 MacShelf-X.Y.Z.dmg
 ```
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/burakboduroglu">Burak Boduroğlu</a></sub>
+</div>
